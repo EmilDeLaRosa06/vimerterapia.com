@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lee testimonios brillantes de clientes de Vimer Terapia que experimentaron terapias de masaje premium." />
+  <title>Testimonios | Vimer Terapia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="brand">Vimer Terapia</a>
+      <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false">
+        <span class="sr-only">Menú</span>
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="therapists.html">Terapeutas</a></li>
+        <li><a href="services.html">Servicios</a></li>
+        <li><a href="testimonials.html">Testimonios</a></li>
+        <li><a href="gallery.html">Galería</a></li>
+        <li><a href="faq.html">Preguntas frecuentes</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+      </ul>
+      <a href="contact.html" class="button button-primary">Reserva ahora</a>
+    </nav>
+  </header>
+
+  <main class="section testimonials section-alt container">
+    <div class="section-heading">
+      <p class="eyebrow">Testimonios</p>
+      <h2>Comparte tu experiencia con nosotros.</h2>
+    </div>
+
+    <div class="testimonial-form-wrapper glass-card fade-in-up">
+      <h3>Déjanos tu testimonio</h3>
+      <p>Tu opinión es importante y nos ayuda a mejorar. Cuéntanos cómo fue tu experiencia en Vimer Terapia.</p>
+      
+      <form class="testimonial-form" id="testimonialForm" action="#" method="post">
+        <div class="form-group">
+          <label for="reviewer-name">Nombre completo</label>
+          <input type="text" id="reviewer-name" name="reviewer-name" required placeholder="Tu nombre" />
+        </div>
+
+        <div class="form-group">
+          <label for="reviewer-title">Profesión o rol (opcional)</label>
+          <input type="text" id="reviewer-title" name="reviewer-title" placeholder="Ej: Ejecutiva, Diseñador, Coach" />
+        </div>
+
+        <div class="form-group">
+          <label for="testimonial-text">Tu testimonio</label>
+          <textarea id="testimonial-text" name="testimonial-text" rows="6" required placeholder="Cuéntanos cómo te sentiste durante tu sesión y qué te pareció nuestra experiencia..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewer-email">Correo electrónico</label>
+          <input type="email" id="reviewer-email" name="reviewer-email" required placeholder="Tu correo" />
+        </div>
+
+        <button type="submit" class="button button-primary">Enviar testimonio</button>
+      </form>
+    </div>
+
+    <div id="testimonials-container" class="testimonials-list">
+      <!-- Testimonios se cargarán aquí -->
+    </div>
+
+    <div class="alt-contact-methods">
+      <h3>O comparte por otros medios</h3>
+      <div class="card-grid">
+        <article class="glass-card">
+          <h4>WhatsApp</h4>
+          <p>Envía tu opinión directamente por WhatsApp.</p>
+          <a href="https://wa.me/18098485999" class="button button-secondary" target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
+        </article>
+        <article class="glass-card">
+          <h4>Instagram</h4>
+          <p>Síguenos y comparte tu experiencia en nuestras historias.</p>
+          <a href="https://www.instagram.com/mechofisiosport_trainer?igsh=MXhjaHozZmlyZ2FwZA%3D%3D&utm_source=qr" class="button button-secondary" target="_blank" rel="noreferrer">Visitar Instagram</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer section-alt">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand footer-brand">Vimer Terapia</a>
+        <p>Terapias de masaje premium para una vida serena y equilibrada.</p>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <ul class="footer-social">
+          <li><a href="https://www.instagram.com/mechofisiosport_trainer?igsh=MXhjaHozZmlyZ2FwZA%3D%3D&utm_source=qr" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Pinterest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Copyright</h4>
+        <p>© 2026 Vimer Terapia. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" aria-label="Volver arriba">↑</button>
+  <a class="floating-whatsapp" href="https://wa.me/18098485999" target="_blank" rel="noreferrer">WhatsApp</a>
+
+  <script>
+    // Cargar y mostrar testimonios guardados
+    function loadTestimonials() {
+      const container = document.getElementById('testimonials-container');
+      const testimonials = JSON.parse(localStorage.getItem('vimer-testimonials')) || [];
+      
+      if (testimonials.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const heading = document.createElement('div');
+      heading.className = 'section-heading';
+      heading.innerHTML = '<p class="eyebrow">Testimonios recibidos</p><h3>Historias de nuestros clientes</h3>';
+      container.innerHTML = '';
+      container.appendChild(heading);
+
+      const grid = document.createElement('div');
+      grid.className = 'card-grid';
+
+      testimonials.forEach(testimonial => {
+        const card = document.createElement('article');
+        card.className = 'testimonial-card glass-card';
+        const role = testimonial.title ? `<span>${testimonial.title}</span>` : '';
+        card.innerHTML = `
+          <p>"${testimonial.text}"</p>
+          <div class="reviewer">
+            <strong>${testimonial.name}</strong>
+            ${role}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      container.appendChild(grid);
+    }
+
+    // Cargar testimonios al iniciar
+    loadTestimonials();
+
+    // Manejar envío del formulario
+    document.getElementById('testimonialForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const testimonial = {
+        name: document.getElementById('reviewer-name').value,
+        title: document.getElementById('reviewer-title').value,
+        text: document.getElementById('testimonial-text').value,
+        email: document.getElementById('reviewer-email').value
+      };
+
+      // Obtener testimonios existentes
+      let testimonials = JSON.parse(localStorage.getItem('vimer-testimonials')) || [];
+      testimonials.unshift(testimonial); // Agregar al principio
+
+      // Guardar en localStorage
+      localStorage.setItem('vimer-testimonials', JSON.stringify(testimonials));
+
+      // Limpiar formulario
+      this.reset();
+
+      // Recargar testimonios en pantalla
+      loadTestimonials();
+
+      // Mostrar mensaje de éxito
+      alert('¡Gracias por tu testimonio! Se ha publicado exitosamente.');
+      
+      // Desplazar hacia los testimonios
+      document.getElementById('testimonials-container').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
